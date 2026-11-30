@@ -98,7 +98,7 @@ require("Comment").setup ({
   opleader = { line = "<C-_>" }
 })
 -- But some terminals interpret <C-/> as is, so I remap it since toggler/opleader.line can't be a list.
-vim.keymap.set("n", "<C-/>", "<C-_>", {remap = true})
+vim.keymap.set({"n", "v"}, "<C-/>", "<C-_>", {remap = true})
 
 require("fzf-lua").setup { defaults = { git_icons = false } }
 
