@@ -3,24 +3,23 @@ vim.g.loaded_netrwPlugin = 1
 
 require("options")
 
-vim.call("plug#begin")
-
-vim.fn["plug#"]("mason-org/mason.nvim") -- for installing LSPs
-vim.fn["plug#"]("nvim-treesitter/nvim-treesitter")
-vim.fn["plug#"]("neovim/nvim-lspconfig")
-vim.fn["plug#"]("brianhuster/live-preview.nvim")
-vim.fn["plug#"]("numToStr/Comment.nvim")
-vim.fn["plug#"]("ibhagwan/fzf-lua")
-vim.fn["plug#"]("rafamadriz/friendly-snippets") -- optional: provides snippets for blink
-vim.fn["plug#"]("saghen/blink.cmp", {tag = "v1.*"}) -- completions
--- NOTE to update blink on Windows, open options.lua and comment out shellslash = true (avoids an error in vim-plug),
--- then open nvim in Powershell, not bash, then run :PlugUpdate, then open a file, then uncomment shellslash = true.
-vim.fn["plug#"]("numToStr/FTerm.nvim") -- Floating terminal
-vim.fn["plug#"]("nvim-tree/nvim-web-devicons") -- optional: provides icons for nvim-tree
-vim.fn["plug#"]("nvim-tree/nvim-tree.lua")
-vim.fn["plug#"]("xiyaowong/virtcolumn.nvim")
-
-vim.call("plug#end")
+vim.pack.add({
+  "https://github.com/mason-org/mason.nvim", -- for installing LSPs
+  "https://github.com/nvim-treesitter/nvim-treesitter",
+  "https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/brianhuster/live-preview.nvim",
+  "https://github.com/numToStr/Comment.nvim",
+  "https://github.com/ibhagwan/fzf-lua",
+  "https://github.com/rafamadriz/friendly-snippets", -- optional: provides snippets for blink
+  {
+    src = "https://github.com/saghen/blink.cmp", -- completions
+    version = vim.version.range("v1.x"),
+  },
+  "https://github.com/numToStr/FTerm.nvim", -- Floating terminal
+  "https://github.com/nvim-tree/nvim-web-devicons", -- optional: provides icons for nvim-tree
+  "https://github.com/nvim-tree/nvim-tree.lua",
+  "https://github.com/xiyaowong/virtcolumn.nvim",
+})
 
 require("mason").setup()
 local ensure_installed = {
@@ -122,7 +121,10 @@ require("blink.cmp").setup({
     nerd_font_variant = "mono",
   },
   sources = {default = { "lsp", "path", "snippets", "buffer" }},
-  fuzzy = { implementation = "prefer_rust_with_warning" }
+  fuzzy = {
+    implementation = "prefer_rust_with_warning",
+    prebuilt_binaries = { force_version = "v1.*" } -- Force blink to download the rust binary
+  }
 })
 
 require("FTerm").setup({
