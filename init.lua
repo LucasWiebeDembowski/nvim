@@ -13,7 +13,8 @@ vim.fn["plug#"]("numToStr/Comment.nvim")
 vim.fn["plug#"]("ibhagwan/fzf-lua")
 vim.fn["plug#"]("rafamadriz/friendly-snippets") -- optional: provides snippets for blink
 vim.fn["plug#"]("saghen/blink.cmp", {tag = "v1.*"}) -- completions
--- NOTE to update blink on Windows, run :PlugUpdate from Powershell, not bash, then open a file.
+-- NOTE to update blink on Windows, open options.lua and comment out shellslash = true (avoids an error in vim-plug),
+-- then open nvim in Powershell, not bash, then run :PlugUpdate, then open a file, then uncomment shellslash = true.
 vim.fn["plug#"]("numToStr/FTerm.nvim") -- Floating terminal
 vim.fn["plug#"]("nvim-tree/nvim-web-devicons") -- optional: provides icons for nvim-tree
 vim.fn["plug#"]("nvim-tree/nvim-tree.lua")
