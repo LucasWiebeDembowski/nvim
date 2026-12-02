@@ -66,7 +66,7 @@ vim.lsp.config("pylsp", {
   },
 })
 
-local capabilities = require('blink.cmp').get_lsp_capabilities({
+local capabilities = require("blink.cmp").get_lsp_capabilities({
   textDocument = {
     completion = {
       completionItem = {
@@ -75,7 +75,7 @@ local capabilities = require('blink.cmp').get_lsp_capabilities({
     },
   },
 })
-vim.lsp.config('clangd', {
+vim.lsp.config("clangd", {
   capabilities = capabilities,
 })
 vim.lsp.enable("clangd") -- :MasonInstall clangd (or sudo apt install clangd)
