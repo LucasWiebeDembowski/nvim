@@ -71,8 +71,8 @@ vim.keymap.set("n", "<leader>w", function()
 end, { desc = "Trim trailing whitespace" })
 
 -- Don't autocomment the next line
-vim.cmd("autocmd BufEnter * set formatoptions-=cro")
-vim.cmd("autocmd BufEnter * setlocal formatoptions-=cro")
+vim.api.nvim_create_autocmd("BufEnter", { command = "set formatoptions-=cro" })
+vim.api.nvim_create_autocmd("BufEnter", { command = "setlocal formatoptions-=cro" })
 
 -- Press Esc to get rid of the last search pattern.
 vim.keymap.set("n", "<Esc>", function()
