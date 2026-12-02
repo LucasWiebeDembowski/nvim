@@ -132,8 +132,7 @@ require("FTerm").setup({
   ---Otherwise in git bash on Windows it would do /usr/bin/bash -c "C:\Program Files\Git\usr\bin\bash.exe" and fail.
   cmd = { os.getenv("SHELL") and os.getenv("SHELL") or vim.opt.shell:get() }
 })
-vim.keymap.set("n", "<A-t>", "<CMD>lua require('FTerm').toggle()<CR>")
-vim.keymap.set("i", "<A-t>", "<CMD>lua require('FTerm').toggle()<CR>")
+vim.keymap.set({"n", "i"}, "<A-t>", "<CMD>lua require('FTerm').toggle()<CR>")
 vim.keymap.set("t", "<A-t>", "<C-\\><C-n><CMD>lua require('FTerm').toggle()<CR>")
 
 require("nvim-tree").setup({view={width=40}})
