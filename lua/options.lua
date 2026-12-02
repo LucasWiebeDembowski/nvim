@@ -77,7 +77,7 @@ vim.api.nvim_create_autocmd("BufEnter", { command = "setlocal formatoptions-=cro
 -- Press Esc to get rid of the last search pattern.
 vim.keymap.set("n", "<Esc>", function()
   vim.fn.setreg("/", "") -- clear search register
-  vim.cmd("echo ''") -- clear the command line / error message
+  print() -- clear the command line / error message
 end, { silent = true, noremap = true })
 
 vim.keymap.set("i", "<CR>", function()
