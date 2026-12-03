@@ -19,6 +19,7 @@ vim.pack.add({
   "https://github.com/nvim-tree/nvim-web-devicons", -- optional: provides icons for nvim-tree
   "https://github.com/nvim-tree/nvim-tree.lua",
   "https://github.com/xiyaowong/virtcolumn.nvim",
+  "https://github.com/danymat/neogen", -- Docstrings, requires treesitter parser
 })
 
 require("mason").setup()
@@ -139,4 +140,7 @@ require("nvim-tree").setup({view={width=40}})
 vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>", {
   noremap = true
 })
+
+require("neogen").setup()
+vim.keymap.set("n", "<Leader>/", ":lua require('neogen').generate()<CR>")
 
