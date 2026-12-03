@@ -17,7 +17,7 @@ If using actual Ubuntu:
 
 ### Treesitter
 Needed for folding, and potentially other things. Most tutorials are for the outdated master branch which is not compatible with the (now default) main branch. To use main branch:  
-Download https://github.com/tree-sitter/tree-sitter/releases/tag/v0.26.3 and then `mv Downloads/tree-sitter-windows-x64/tree-sitter.exe ~/.local/bin` and make sure that destination is in your path.  
+Download https://github.com/tree-sitter/tree-sitter/releases/tag/v0.26.3, extract it and then `mv ~/Downloads/tree-sitter ~/.local/bin` and make sure that destination is in your path.  
 Note: npm install tree-sitter-cli is not recommended since I don't know where it gets installed.  
 In neovim `:checkhealth nvim-treesitter` to make sure it's good otherwise installing parsers can freeze neovim.  
 In neovim, to install parsers do `:TSInstall javascript` for example.  
