@@ -5,6 +5,9 @@ Manual steps documented below.
 
 #### Clone this repo to ${XDG_DATA_HOME:-$HOME/.config}
 
+Mason uses unzip when installing some LSPs.  
+`sudo apt install unzip ripgrep`
+
 Then on opening nvim, if there are plugins defined it will prompt the user to install them. Do not press enter, that hides error messages, just press Y to install.  
 `:lua vim.pack.update()` will update the plugins.
 
