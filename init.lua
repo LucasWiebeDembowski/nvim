@@ -27,7 +27,7 @@ local ensure_installed = {
   "lua-language-server",
   "clangd",
   "python-lsp-server",
-  "bash-language-server",
+  -- "bash-language-server",
 }
 local registry = require("mason-registry")
 registry.refresh(function()
@@ -85,7 +85,7 @@ vim.lsp.enable("ts_ls") -- :MasonInstall typescript-language-server
 vim.lsp.enable("eslint") -- :MasonInstall eslint-lsp
 vim.lsp.enable("pylsp") -- sudo apt install python3-venv, :MasonInstall python-lsp-server
 vim.lsp.enable("dockerls") -- :MasonInstall dockerfile-lsp-server
-vim.lsp.enable("bashls") -- :MasonInstall bash-language-server
+-- vim.lsp.enable("bashls") -- :MasonInstall bash-language-server
 
 vim.keymap.set("n", "<leader>v", "<CMD>LivePreview start<CR>")
 
